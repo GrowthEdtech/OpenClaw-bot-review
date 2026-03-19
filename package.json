@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "fix:mac-native": "./scripts/fix-mac-native.sh",
+    "prebuild": "npm run fix:mac-native",
+    "build": "NODE_ENV=production next build",
+    "start": "./start-hub-prod.sh",
+    "healthcheck": "./check-hub.sh",
+    "deploy:vercel": "./scripts/deploy-vercel.sh"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.0",
@@ -16,6 +20,10 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.10"
   }
 }

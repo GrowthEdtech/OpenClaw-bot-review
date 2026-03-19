@@ -55,6 +55,36 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## Local macOS Build / Start Fix
+
+If local macOS build fails but Vercel deployment succeeds, run:
+
+```bash
+npm run fix:mac-native
+npm run build
+npm run start
+```
+
+This clears macOS quarantine metadata from native `.node` binaries used by Next.js / Tailwind.
+
+Detailed SOP: [docs/mac-native-build-fix.md](docs/mac-native-build-fix.md)
+
+Useful local ops commands:
+
+```bash
+npm run deploy:vercel
+npm run healthcheck
+PORT=3001 npm run start
+PORT=3001 npm run healthcheck
+```
+
+`deploy:vercel` runs a local production build first, then deploys with Vercel CLI using `~/.openclaw/secrets/.env` / `VERCEL_TOKEN` when available.
+
+Ready-to-copy PORT 3001 LaunchAgent / cron examples:
+- `docs/examples/PORT_3001_SETUP.md`
+- `docs/examples/com.growtheducation.gm-office-hub.3001.plist`
+- `docs/examples/gm-office-hub-healthcheck-3001.crontab`
+
 ## Tech Stack
 
 - Next.js + TypeScript
@@ -150,6 +180,31 @@ npm run dev
 ```
 
 浏览器打开 [http://localhost:3000](http://localhost:3000) 即可。
+
+## macOS 本機 Build / Start 修復
+
+如果出現「本機 macOS build 失敗，但 Vercel deploy 正常」，請執行：
+
+```bash
+npm run fix:mac-native
+npm run build
+npm run start
+```
+
+這會清除 Next.js / Tailwind 所用 native `.node` binary 上的 macOS quarantine metadata。
+
+完整 SOP： [docs/mac-native-build-fix.md](docs/mac-native-build-fix.md)
+
+常用本機操作指令：
+
+```bash
+npm run deploy:vercel
+npm run healthcheck
+PORT=3001 npm run start
+PORT=3001 npm run healthcheck
+```
+
+`deploy:vercel` 會先做本機 production build，再用 Vercel CLI 部署；若 `~/.openclaw/secrets/.env` 或當前環境已有 `VERCEL_TOKEN`，會自動使用。
 
 ## 技术栈
 

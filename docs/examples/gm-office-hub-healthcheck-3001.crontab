@@ -1,0 +1,5 @@
+# GM Office Hub healthcheck on port 3001
+# Install with: crontab -e
+# Runs every 5 minutes and targets the LaunchAgent label used by the 3001 plist example.
+
+*/5 * * * * PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin PORT=3001 LAUNCHCTL_LABEL=com.growtheducation.gm-office-hub.3001 HEALTHCHECK_LOG=/Users/growtheducation/.openclaw/workspace/gm-office-hub/healthcheck-3001.log /Users/growtheducation/.openclaw/workspace/gm-office-hub/check-hub.sh >> /Users/growtheducation/.openclaw/workspace/gm-office-hub/healthcheck-3001.cron.log 2>&1
